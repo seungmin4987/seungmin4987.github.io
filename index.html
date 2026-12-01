@@ -252,6 +252,53 @@
             color: var(--muted);
         }
 
+        /* Project extras */
+        button.thumb { padding: 0; cursor: zoom-in; display: block; width: 100%; }
+        .entry > * { min-width: 0; }
+        .thumb-fit { aspect-ratio: 16 / 10; background: #fff; }
+        .thumb-fit img { object-fit: contain; }
+        .entry { align-items: start; }
+        .tag {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 600;
+            vertical-align: 2px;
+            white-space: nowrap;
+        }
+        .points { margin: 0 0 12px; padding-left: 18px; color: var(--muted); font-size: 15px; }
+        .points li { margin: 5px 0; }
+
+        /* Collapsed, low-key section */
+        section.quiet { padding: 22px 0; }
+        section.quiet summary {
+            cursor: pointer;
+            color: var(--muted);
+            font-size: 14.5px;
+            font-weight: 500;
+            width: fit-content;
+        }
+        section.quiet summary:hover { color: var(--text); }
+        .mini { margin: 14px 0 0; padding-left: 18px; color: var(--muted); font-size: 14.5px; }
+        .mini li { margin: 6px 0; }
+        .mini b { color: var(--text); font-weight: 600; }
+        .mini-links { white-space: nowrap; margin-left: 6px; }
+        .mini-links a, .mini-links button {
+            margin-right: 8px;
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--accent);
+            font: inherit;
+            font-size: 13.5px;
+            cursor: pointer;
+        }
+        .mini-links button:hover { text-decoration: underline; }
+
         footer {
             border-top: 1px solid var(--line);
             padding: 28px 0 48px;
@@ -388,75 +435,46 @@
             </div>
         </section>
 
-        <!-- Projects -->
+        <!-- Projects (graduate research projects) -->
         <section id="projects">
             <h2>Projects</h2>
 
             <article class="entry">
-                <div class="thumb">
-                    <video src="images/web/ad.mp4" poster="images/web/ad_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-                </div>
+                <button class="thumb thumb-fit" type="button" aria-label="Enlarge figure" onclick="openImgs(['images/web/alpamayo_vehicle.jpg'])">
+                    <img src="images/web/alpamayo_vehicle.jpg" alt="Sensor and label view from the test vehicle" loading="lazy">
+                </button>
                 <div>
-                    <h3>Autonomous Driving Mission Control</h3>
-                    <p>Developed a system combining GPS waypoint following, obstacle detection, and planning.</p>
-                    <div class="entry-links">
-                        <button type="button" onclick="openImgs(['images/web/ad_prj.jpg'])">Details</button>
-                    </div>
+                    <h3>Driving VLA on a Real Vehicle <span class="tag">Ongoing</span></h3>
+                    <p>
+                        Bringing an Alpamayo-class vision-language-action driving model, which outputs a reasoning sentence
+                        and a future trajectory, onto an IONIQ 5 test vehicle and driving with it on real roads.
+                    </p>
+                    <ul class="points">
+                        <li>Distilled a 10B teacher into a 0.5B VLA with a flow-matching trajectory decoder, then refined the decoder with reinforcement learning (Flow-GRPO).</li>
+                        <li>Fine-tuned the action head on in-house driving data: about 1.2M samples from highway and campus roads.</li>
+                        <li>Ran the models on the vehicle with TensorRT and collected driver-takeover scenes to train on the failure cases.</li>
+                        <li>Built the supporting tools: dataset pipeline, sensor calibration and time-sync checks, LiDAR-camera auto-labeling, and a 3D Gaussian Splatting closed-loop simulator of the vehicle.</li>
+                    </ul>
                 </div>
             </article>
 
             <article class="entry">
-                <div class="thumb">
-                    <video src="images/web/furniture.mp4" poster="images/web/furniture_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-                </div>
+                <button class="thumb thumb-fit" type="button" aria-label="Enlarge figure" onclick="openImgs(['images/web/racing_sta.jpg'])">
+                    <img src="images/web/racing_sta.jpg" alt="Model architecture with the scene-trajectory-action alignment module" loading="lazy">
+                </button>
                 <div>
-                    <h3>3D Furniture Placement Tool</h3>
-                    <p>Indoor reconstruction and furniture placement using VGGT-based plane alignment.</p>
+                    <h3>End-to-End Autonomous Racing <span class="tag">A1 Challenge 2026</span></h3>
+                    <p>
+                        A camera-based end-to-end driving policy for high-speed racing in the MORAI simulator, built for the
+                        2026 A1 Challenge Simulation as part of KAIST team KAT. Ranked 1st in the first final round.
+                    </p>
+                    <ul class="points">
+                        <li>Multi-view video is compressed into compact long-range BEV scene tokens, so the model sees far ahead and still runs in real time.</li>
+                        <li>A scene-trajectory-action alignment module lets each action look at the scene around the predicted future path.</li>
+                        <li>Steering and throttle/brake are predicted as discrete classes over a future horizon, trained on about 43 hours of high-speed driving data.</li>
+                    </ul>
                     <div class="entry-links">
-                        <a href="https://github.com/seungmin4987/home_recon" target="_blank" rel="noopener">GitHub</a>
-                        <a href="images/가상모델하우스.pdf" target="_blank" rel="noopener">PDF</a>
-                    </div>
-                </div>
-            </article>
-
-            <article class="entry">
-                <div class="thumb">
-                    <video src="images/web/esw.mp4" poster="images/web/esw_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-                </div>
-                <div>
-                    <h3>Embedded CCTV Pedestrian Tracking</h3>
-                    <p>Embedded pedestrian tracking and safety system.</p>
-                    <div class="entry-links">
-                        <a href="https://github.com/seungmin4987/2024ESWContest_mobility_6027" target="_blank" rel="noopener">GitHub</a>
-                        <button type="button" onclick="openImgs(['images/web/esw_prj.jpg'])">Details</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="entry">
-                <div class="thumb">
-                    <video src="images/web/fa.mp4" poster="images/web/fa_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-                </div>
-                <div>
-                    <h3>Anti-Spoofing Face Authentication</h3>
-                    <p>IR camera–based face authentication system without deep learning.</p>
-                    <div class="entry-links">
-                        <a href="https://github.com/seungmin4987/face_verification_prj_with_IR_cam" target="_blank" rel="noopener">GitHub</a>
-                        <button type="button" onclick="openImgs(['images/web/fa_prj.jpg'])">Details</button>
-                    </div>
-                </div>
-            </article>
-
-            <article class="entry">
-                <div class="thumb">
-                    <video src="images/web/ctl.mp4" poster="images/web/ctl_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
-                </div>
-                <div>
-                    <h3>Vehicle Control System</h3>
-                    <p>Developed an integrated controller for acceleration, braking, and steering.</p>
-                    <div class="entry-links">
-                        <a href="https://github.com/seungmin4987/KAI_control" target="_blank" rel="noopener">GitHub</a>
-                        <button type="button" onclick="openImgs(['images/web/ctl_prj.jpg'])">Details</button>
+                        <a href="#publications">Paper</a>
                     </div>
                 </div>
             </article>
@@ -561,6 +579,35 @@
                 <h3>Tools</h3>
                 <ul class="chips"><li>Docker</li><li>Linux</li><li>Git</li></ul>
             </div>
+        </section>
+
+        <!-- Undergraduate projects (collapsed by default) -->
+        <section id="undergrad" class="quiet">
+            <details>
+                <summary>Undergraduate projects</summary>
+                <ul class="mini">
+                    <li>
+                        <b>Autonomous Driving Mission Control</b> — GPS waypoint following, obstacle detection, and planning.
+                        <span class="mini-links"><button type="button" onclick="openImgs(['images/web/ad_prj.jpg'])">Details</button></span>
+                    </li>
+                    <li>
+                        <b>3D Furniture Placement Tool</b> — Indoor reconstruction and furniture placement using VGGT-based plane alignment.
+                        <span class="mini-links"><a href="https://github.com/seungmin4987/home_recon" target="_blank" rel="noopener">GitHub</a> <a href="images/가상모델하우스.pdf" target="_blank" rel="noopener">PDF</a></span>
+                    </li>
+                    <li>
+                        <b>Embedded CCTV Pedestrian Tracking</b> — Embedded pedestrian tracking and safety system.
+                        <span class="mini-links"><a href="https://github.com/seungmin4987/2024ESWContest_mobility_6027" target="_blank" rel="noopener">GitHub</a> <button type="button" onclick="openImgs(['images/web/esw_prj.jpg'])">Details</button></span>
+                    </li>
+                    <li>
+                        <b>Anti-Spoofing Face Authentication</b> — IR camera–based face authentication without deep learning.
+                        <span class="mini-links"><a href="https://github.com/seungmin4987/face_verification_prj_with_IR_cam" target="_blank" rel="noopener">GitHub</a> <button type="button" onclick="openImgs(['images/web/fa_prj.jpg'])">Details</button></span>
+                    </li>
+                    <li>
+                        <b>Vehicle Control System</b> — Integrated controller for acceleration, braking, and steering.
+                        <span class="mini-links"><a href="https://github.com/seungmin4987/KAI_control" target="_blank" rel="noopener">GitHub</a> <button type="button" onclick="openImgs(['images/web/ctl_prj.jpg'])">Details</button></span>
+                    </li>
+                </ul>
+            </details>
         </section>
 
     </main>
