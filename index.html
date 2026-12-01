@@ -3,465 +3,641 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portfolio | Seung Min</title>
+    <title>Seungmin Han</title>
+    <meta name="description" content="Seungmin Han — integrated M.S.–Ph.D. student at KAIST AVE Lab. Computer vision, vision-language-action models, and end-to-end autonomous driving.">
+    <meta name="color-scheme" content="light dark">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 
     <style>
-        html {
-            scroll-behavior: smooth;
+        :root {
+            --bg: #ffffff;
+            --surface: #f6f7f9;
+            --text: #1d2129;
+            --muted: #5f6672;
+            --line: #e4e7ec;
+            --accent: #1f5fd0;
+            --accent-soft: #eaf1fd;
+            --highlight: #fff8dc;
+            --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 4px 14px rgba(16, 24, 40, .06);
         }
+
+        @media (prefers-color-scheme: dark) {
+            :root:not([data-theme="light"]) {
+                --bg: #111317;
+                --surface: #191c22;
+                --text: #e7e9ee;
+                --muted: #9aa2b1;
+                --line: #2a2f39;
+                --accent: #7fb0ff;
+                --accent-soft: #1b2638;
+                --highlight: #2a2616;
+                --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .3);
+            }
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #111317;
+            --surface: #191c22;
+            --text: #e7e9ee;
+            --muted: #9aa2b1;
+            --line: #2a2f39;
+            --accent: #7fb0ff;
+            --accent-soft: #1b2638;
+            --highlight: #2a2616;
+            --shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 4px 14px rgba(0, 0, 0, .3);
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 72px; }
 
         body {
-            font-family: Arial, Helvetica, sans-serif;
             margin: 0;
-            background: #f5f7fa;
-            color: #333;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: #1e1e1e;
-            color: white;
-            padding: 12px 0;
-            text-align: center;
-            z-index: 1000;
-        }
-
-        nav a {
-            color: #ccc;
-            margin: 0 12px;
-            text-decoration: none;
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Inter", "Noto Sans KR", system-ui, -apple-system, "Segoe UI", sans-serif;
             font-size: 16px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
         }
 
-        nav a:hover {
-            color: white;
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+
+        .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+        /* Top bar */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
         }
 
-        header {
-            background: #1e1e1e;
-            color: white;
-            padding: 140px 20px 60px 20px;
-            text-align: center;
+        .topbar .wrap {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            height: 56px;
         }
 
-        /* Profile */
-        .profile-pic {
-            width: 280px;
-            height: 280px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 4px solid white;
-            margin-bottom: 20px;
-        }
+        .brand { font-weight: 700; color: var(--text); letter-spacing: -.01em; white-space: nowrap; }
+        .brand:hover { text-decoration: none; }
 
-        header h1 {
-            margin-bottom: 10px;
-            font-size: 42px;
-        }
-
-        header p {
-            font-size: 20px;
-            opacity: 0.8;
-        }
-
-        section {
-            max-width: 900px;
-            margin: 40px auto;
-            padding: 20px;
-        }
-
-        h2 {
-            border-left: 5px solid #444444;
-            padding-left: 10px;
-            margin-bottom: 15px;
-            font-size: 28px;
-        }
-
-        /* Projects */
-        .project {
-            background: white;
-            padding: 20px;
-            border-radius: 12px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+        .topbar nav {
             display: flex;
             gap: 20px;
-            align-items: flex-start;
-        }
-
-        .project img {
-            width: 350px;
-            height: 250px;
-            object-fit: fill;
-            border-radius: 8px;
-        }
-
-        .project-content {
-            flex: 1;
-        }
-
-        .project a {
-            color: #4e8cff;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .project-buttons {
-            margin-top: 12px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .project-buttons a,
-        .project-buttons button {
-            background: #444444;
-            color: white;
-            border: none;
-            padding: 8px 14px;
-            border-radius: 6px;
-            cursor: pointer;
+            overflow-x: auto;
+            scrollbar-width: none;
             font-size: 14px;
-            font-weight: bold;
-            text-decoration: none;
+        }
+        .topbar nav::-webkit-scrollbar { display: none; }
+        .topbar nav a { color: var(--muted); white-space: nowrap; }
+        .topbar nav a:hover { color: var(--text); text-decoration: none; }
+
+        .theme-btn {
+            flex: none;
+            width: 34px;
+            height: 34px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 19px;
+            line-height: 1;
+            cursor: pointer;
+        }
+        .theme-btn:hover { color: var(--text); background: var(--surface); }
+
+        /* Intro */
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 240px;
+            gap: 48px;
+            align-items: center;
+            padding: 64px 0 40px;
         }
 
-        .project-buttons a:hover,
-        .project-buttons button:hover {
-            background: #3a6fd9;
+        .intro h1 {
+            margin: 0 0 6px;
+            font-size: 44px;
+            line-height: 1.15;
+            font-weight: 700;
+            letter-spacing: -.025em;
+        }
+
+        .tagline { margin: 0 0 20px; color: var(--muted); font-size: 17px; }
+
+        .intro p.bio { margin: 0 0 22px; max-width: 56ch; }
+
+        .links { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        .links a {
+            display: inline-flex;
+            align-items: center;
+            padding: 7px 14px;
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+        .portrait {
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--line);
+        }
+
+        /* Sections */
+        section { padding: 36px 0; border-top: 1px solid var(--line); }
+
+        h2 {
+            margin: 0 0 22px;
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -.015em;
+        }
+
+        .section-note { margin: -12px 0 22px; color: var(--muted); font-size: 15px; }
+
+        /* Publications */
+        .pub { padding: 16px 18px; border-radius: 12px; margin: 0 -18px 6px; }
+        .pub.featured { background: var(--highlight); }
+        .pub-title { font-weight: 600; font-size: 17px; line-height: 1.45; margin: 0 0 4px; }
+        .pub-authors, .pub-venue { margin: 0; font-size: 15px; color: var(--muted); }
+        .pub-authors b { color: var(--text); font-weight: 600; }
+        .pub-venue em { font-style: italic; }
+        .pub-summary { margin: 8px 0 0; font-size: 15px; }
+
+        /* Entries with a thumbnail on the left */
+        .entry {
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 28px;
+            align-items: center;
+            padding: 18px 0;
+        }
+        .entry + .entry { border-top: 1px dashed var(--line); }
+
+        .thumb {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 10px;
+            overflow: hidden;
+            background: var(--surface);
+            border: 1px solid var(--line);
+        }
+        .thumb img, .thumb video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .entry h3 { margin: 0 0 6px; font-size: 18px; font-weight: 600; letter-spacing: -.01em; }
+        .entry p { margin: 0 0 12px; color: var(--muted); font-size: 15.5px; }
+
+        .entry-links { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 14.5px; font-weight: 500; }
+        .entry-links button {
+            padding: 0;
+            border: 0;
+            background: none;
+            color: var(--accent);
+            font: inherit;
+            cursor: pointer;
+        }
+        .entry-links button:hover { text-decoration: underline; }
+
+        /* Timeline rows */
+        .rows { list-style: none; margin: 0; padding: 0; }
+        .rows li {
+            display: grid;
+            grid-template-columns: 170px 1fr;
+            gap: 20px;
+            padding: 10px 0;
+        }
+        .rows li + li { border-top: 1px dashed var(--line); }
+        .when { color: var(--muted); font-size: 14.5px; font-variant-numeric: tabular-nums; padding-top: 1px; }
+        .what b { font-weight: 600; }
+        .what span { display: block; color: var(--muted); font-size: 15px; }
+
+        /* Skills */
+        .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+        .chips li {
+            padding: 5px 12px;
+            border-radius: 8px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            font-size: 14px;
+        }
+        .skill-group + .skill-group { margin-top: 16px; }
+        .skill-group h3 {
+            margin: 0 0 8px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
         footer {
-            text-align: center;
-            padding: 30px;
-            margin-top: 40px;
-            background: #eee;
-            color: #555;
+            border-top: 1px solid var(--line);
+            padding: 28px 0 48px;
+            color: var(--muted);
+            font-size: 14px;
         }
+        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
-        /* Mobile */
-        @media (max-width: 768px) {
-            nav a {
-                margin: 0 6px;
-                font-size: 14px;
-            }
-            header {
-                padding: 120px 10px 40px 10px;
-            }
-            header h1 {
-                font-size: 32px;
-            }
-            header p {
-                font-size: 16px;
-            }
-            section {
-                margin: 20px auto;
-                padding: 15px;
-            }
-            h2 {
-                font-size: 22px;
-                border-left-width: 4px;
-            }
-            .project {
-                flex-direction: column;
-                text-align: center;
-                align-items: center;
-            }
-            .project img {
-                width: 90%;
-                height: auto;
-            }
-        }
-
-        @media (max-width: 480px) {
-            nav a {
-                margin: 0 4px;
-                font-size: 12px;
-            }
-            .profile-pic {
-                width: 120px;
-                height: 120px;
-            }
-            header h1 {
-                font-size: 28px;
-            }
-            header p {
-                font-size: 14px;
-            }
-        }
-
-        /* Modal */
+        /* Image viewer */
         #imgModal {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0,0,0,0.85);
+            inset: 0;
             display: none;
             justify-content: center;
             align-items: center;
+            background: rgba(0, 0, 0, .88);
             z-index: 3000;
         }
-
-        #imgModal img {
-            max-width: 90%;
-            max-height: 90%;
-            border-radius: 12px;
-        }
-
-        .close-btn {
+        #imgModal img { max-width: 92%; max-height: 90%; border-radius: 10px; }
+        #imgModal button {
             position: absolute;
-            top: 20px;
-            right: 35px;
-            font-size: 50px;
-            color: white;
+            border: 0;
+            background: none;
+            color: #fff;
             cursor: pointer;
+            line-height: 1;
+            opacity: .85;
+        }
+        #imgModal button:hover { opacity: 1; }
+        .close-btn { top: 16px; right: 24px; font-size: 44px; }
+        .nav-btn { top: 50%; transform: translateY(-50%); font-size: 48px; padding: 12px; }
+        .nav-btn.left { left: 12px; }
+        .nav-btn.right { right: 12px; }
+        #imgCount { position: absolute; bottom: 18px; left: 0; right: 0; text-align: center; color: #ddd; font-size: 14px; }
+
+        @media (max-width: 720px) {
+            .wrap { padding: 0 16px; }
+            .topbar nav { gap: 16px; }
+            .brand { display: none; }
+            .intro {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 36px 0 28px;
+                text-align: center;
+            }
+            .intro .portrait { order: -1; width: 160px; height: 160px; margin: 0 auto; }
+            .intro h1 { font-size: 34px; }
+            .intro p.bio { margin-left: auto; margin-right: auto; }
+            .links { justify-content: center; }
+            .pub { margin-left: -12px; margin-right: -12px; padding: 14px 12px; }
+            .entry { grid-template-columns: 1fr; gap: 14px; }
+            .rows li { grid-template-columns: 1fr; gap: 2px; }
         }
 
-        .nav-btn {
-            position: absolute;
-            top: 50%;
-            font-size: 60px;
-            color: white;
-            cursor: pointer;
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
         }
-
-        .nav-btn.left { left: 40px; }
-        .nav-btn.right { right: 40px; }
     </style>
 </head>
 
 <body>
 
-    <nav>
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#awards">Awards</a>
-        <a href="#contact">Contact</a>
-    </nav>
+    <div class="topbar">
+        <div class="wrap">
+            <a class="brand" href="#top">Seungmin Han</a>
+            <nav aria-label="Sections">
+                <a href="#publications">Publications</a>
+                <a href="#projects">Projects</a>
+                <a href="#experience">Experience</a>
+                <a href="#education">Education</a>
+                <a href="#awards">Awards</a>
+                <a href="#skills">Skills</a>
+            </nav>
+            <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" style="display:block;margin:auto"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg></button>
+        </div>
+    </div>
 
-    <header id="home">
-        <img class="profile-pic" src="images/profile.jpg" alt="profile">
-        <h1>Seungmin Han</h1>
-        <p>📌 AI / Computer Vision / Autonomous Driving</p>
-        <p>Portfolio Website</p>
-    </header>
+    <main class="wrap" id="top">
 
-    <!-- About -->
-    <section id="about">
-        <h2>👋 About Me</h2>
-        <p>
-            Hello! I am a student studying AI, computer vision, and autonomous driving algorithms.
-            I am building experience mainly in deep learning research and autonomous driving system implementation.
-        </p>
-    </section>
-
-    <!-- Education -->
-    <section id="education">
-        <h2>🎓 Education</h2>
-        <ul>
-            <li><b>Konkuk University</b> – Department of Electrical and Electronics Engineering (2020–2025)</li>
-            <li><b>Major:</b> Electrical and Electronics Engineering</li>
-            <li><b>GPA:</b> 4.15 / 4.5 (Major: 4.21)</li>
-        </ul>
-    </section>
-
-    <!-- Experience -->
-    <section id="experience">
-        <h2>💼 Experience</h2>
-        <ul>
-            <li><b>Konkuk University Formula-Style Racing Club (KAI)</b> – Autonomous Driving Team, Control Lead (Nov 2023 – Nov 2024)</li>
-
-            <li><b>Konkuk University Formula-Style Racing Club (KAI)</b> – Autonomous Driving Team, Deputy Leader (Nov 2024 – Nov 2025)</li>
-
-            <li><b>22nd Embedded Software Competition</b> – WhiteBox Team (2024)</li>
-
-            <li><b>Hanyang University IRCV Lab</b> – Undergraduate Intern (Jul 2025 – Sep 2025)</li>
-
-            <li><b>KAIST AVE LAB</b> – Undergraduate Intern (Dec 2025 – )</li>
-        </ul>
-    </section>
-
-    <!-- Skills -->
-    <section id="skills">
-        <h2>🛠 Skills</h2>
-        <ul>
-            <li>Python, C++, PyTorch, OpenCV</li>
-            <li>ROS1/ROS2, Planning & Control</li>
-            <li>3D Reconstruction, Depth Estimation</li>
-            <li>Docker, Linux, Git</li>
-        </ul>
-    </section>
-
-    <!-- Projects -->
-    <section id="projects">
-        <h2>🚀 Projects</h2>
-
-        <div class="project">
-            <img src="images/depth2.png">
-            <div class="project-content">
-                <h3>📌 Monocular Depth Estimation</h3>
-                <p>Performance improvement research applying AdaBins-style adaptive binning to a Lite-Mono–based depth estimation network.</p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/yourname/depth-project" target="_blank">GitHub</a>
-                    <a href="images/paper.pdf" target="_blank">PDF</a>
-                    <button onclick="openImgs(['images/depth_prj1.jpg','images/depth_prj2.jpg','images/depth_prj3.jpg'])">
-                        View Details
-                    </button>
+        <header class="intro">
+            <div>
+                <h1>Seungmin Han</h1>
+                <p class="tagline">Computer Vision · Vision-Language-Action Models · End-to-End Autonomous Driving</p>
+                <p class="bio">
+                    I am an integrated M.S.–Ph.D. student at the
+                    <a href="https://ave.kaist.ac.kr/" target="_blank" rel="noopener">KAIST AVE Lab</a>,
+                    advised by Prof. Seung-Hyun Kong. My research focuses on computer vision,
+                    vision-language-action models, and end-to-end autonomous driving.
+                </p>
+                <div class="links">
+                    <a href="mailto:seungmin.han@kaist.ac.kr">Email</a>
+                    <a href="https://github.com/seungmin4987" target="_blank" rel="noopener">GitHub</a>
+                    <a href="https://ave.kaist.ac.kr/" target="_blank" rel="noopener">AVE Lab</a>
                 </div>
             </div>
-        </div>
+            <img class="portrait" src="images/web/profile.jpg" alt="Seungmin Han" width="240" height="240">
+        </header>
 
-        <div class="project">
-            <img src="images/ad.gif">
-            <div class="project-content">
-                <h3>📌 Autonomous Driving Mission Control</h3>
-                <p>Developed a system combining GPS waypoint following, obstacle detection, and planning.</p>
+        <!-- Publications -->
+        <section id="publications">
+            <h2>Publications</h2>
+            <p class="section-note">Journal papers are highlighted.</p>
 
-                <div class="project-buttons">
-                    <a href="https://github.com/yourname/autodrive" target="_blank">GitHub</a>
-                    <button onclick="openImgs(['images/ad_prj.jpg'])">View Details</button>
-                </div>
+            <div class="pub featured">
+                <p class="pub-title">Real-Time End-to-End Autonomous Driving Based on Scene-Trajectory-Action Alignment for High-Speed Driving Scenarios</p>
+                <p class="pub-authors"><b>Seungmin Han</b>, Seung-Hyun Kong</p>
+                <p class="pub-venue"><em>The Journal of The Korea Institute of Intelligent Transport Systems</em>, 2026 (in Korean)</p>
+                <p class="pub-summary">
+                    A real-time end-to-end driving model for high-speed scenarios. It summarizes multi-view video into compact
+                    long-range BEV scene tokens and aligns scene, trajectory, and action by letting each action attend to the
+                    scene around the predicted future trajectory.
+                </p>
             </div>
-        </div>
 
-        <div class="project">
-            <img src="images/furniture.gif">
-            <div class="project-content">
-                <h3>📌 3D Furniture Placement Tool</h3>
-                <p>Indoor reconstruction and furniture placement using VGGT-based plane alignment.</p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/seungmin4987/home_recon.git" target="_blank">GitHub</a>
-                    <a href="images/가상모델하우스.pdf" target="_blank">PDF</a>
-                </div>
+            <div class="pub featured">
+                <p class="pub-title">Efficient Self-Supervised Monocular Depth Estimation Using Knowledge Distillation and Lightweight Attention</p>
+                <p class="pub-authors"><b>Seungmin Han</b>, Seung-Hyun Kong</p>
+                <p class="pub-venue"><em>Journal of Institute of Control, Robotics and Systems</em>, vol. 32, no. 5, pp. 613–618, 2026 (in Korean)</p>
+                <p class="pub-summary">
+                    An efficient self-supervised monocular depth estimation framework that stabilizes training with
+                    pseudo-labels distilled from a foundation model and adds a lightweight attention module,
+                    cutting parameters by 40% and FLOPs by 20% while improving accuracy on the KITTI Eigen split.
+                </p>
             </div>
-        </div>
 
-        <div class="project">
-            <img src="images/esw.gif">
-            <div class="project-content">
-                <h3>📌 Embedded CCTV Pedestrian Tracking</h3>
-                <p>Embedded pedestrian tracking and safety system.</p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/seungmin4987/2024ESWContest_mobility_6027.git" target="_blank">GitHub</a>
-                    <button onclick="openImgs(['images/esw_prj.jpg'])">View Details</button>
-                </div>
+            <div class="pub">
+                <p class="pub-title">An Efficient Vision Token Compression Method for End-to-End Autonomous Driving Models</p>
+                <p class="pub-authors"><b>Seungmin Han</b>, Seung-Hyun Kong</p>
+                <p class="pub-venue"><em>Korea Institute of Intelligent Transport Systems (KITS) Spring Conference</em>, pp. 67–70, 2026 (in Korean)</p>
+                <p class="pub-summary">
+                    Fuses multi-view camera inputs in BEV space with temporal context and compresses them into a fixed
+                    number of compact tokens, improving closed-loop driving score while keeping inference latency around 90 ms.
+                </p>
             </div>
-        </div>
+        </section>
 
-        <div class="project">
-            <img src="images/fa.gif">
-            <div class="project-content">
-                <h3>📌 Anti-Spoofing Face Authentication</h3>
-                <p>IR camera–based face authentication system without deep learning.</p>
+        <!-- Projects -->
+        <section id="projects">
+            <h2>Projects</h2>
 
-                <div class="project-buttons">
-                    <a href="https://github.com/seungmin4987/face_verification_prj_with_IR_cam.git" target="_blank">GitHub</a>
-                    <button onclick="openImgs(['images/fa_prj.jpg'])">View Details</button>
+            <article class="entry">
+                <div class="thumb">
+                    <video src="images/web/ad.mp4" poster="images/web/ad_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
                 </div>
-            </div>
-        </div>
-
-        <div class="project">
-            <img src="images/ctl.gif">
-            <div class="project-content">
-                <h3>📌 Vehicle Control System</h3>
-                <p>Developed an integrated controller for acceleration, braking, and steering.</p>
-
-                <div class="project-buttons">
-                    <a href="https://github.com/seungmin4987/KAI_control.git" target="_blank">GitHub</a>
-                    <button onclick="openImgs(['images/ctl_prj.jpg'])">View Details</button>
+                <div>
+                    <h3>Autonomous Driving Mission Control</h3>
+                    <p>Developed a system combining GPS waypoint following, obstacle detection, and planning.</p>
+                    <div class="entry-links">
+                        <button type="button" onclick="openImgs(['images/web/ad_prj.jpg'])">Details</button>
+                    </div>
                 </div>
+            </article>
+
+            <article class="entry">
+                <div class="thumb">
+                    <video src="images/web/furniture.mp4" poster="images/web/furniture_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+                </div>
+                <div>
+                    <h3>3D Furniture Placement Tool</h3>
+                    <p>Indoor reconstruction and furniture placement using VGGT-based plane alignment.</p>
+                    <div class="entry-links">
+                        <a href="https://github.com/seungmin4987/home_recon" target="_blank" rel="noopener">GitHub</a>
+                        <a href="images/가상모델하우스.pdf" target="_blank" rel="noopener">PDF</a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="entry">
+                <div class="thumb">
+                    <video src="images/web/esw.mp4" poster="images/web/esw_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+                </div>
+                <div>
+                    <h3>Embedded CCTV Pedestrian Tracking</h3>
+                    <p>Embedded pedestrian tracking and safety system.</p>
+                    <div class="entry-links">
+                        <a href="https://github.com/seungmin4987/2024ESWContest_mobility_6027" target="_blank" rel="noopener">GitHub</a>
+                        <button type="button" onclick="openImgs(['images/web/esw_prj.jpg'])">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="entry">
+                <div class="thumb">
+                    <video src="images/web/fa.mp4" poster="images/web/fa_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+                </div>
+                <div>
+                    <h3>Anti-Spoofing Face Authentication</h3>
+                    <p>IR camera–based face authentication system without deep learning.</p>
+                    <div class="entry-links">
+                        <a href="https://github.com/seungmin4987/face_verification_prj_with_IR_cam" target="_blank" rel="noopener">GitHub</a>
+                        <button type="button" onclick="openImgs(['images/web/fa_prj.jpg'])">Details</button>
+                    </div>
+                </div>
+            </article>
+
+            <article class="entry">
+                <div class="thumb">
+                    <video src="images/web/ctl.mp4" poster="images/web/ctl_poster.jpg" autoplay loop muted playsinline preload="metadata"></video>
+                </div>
+                <div>
+                    <h3>Vehicle Control System</h3>
+                    <p>Developed an integrated controller for acceleration, braking, and steering.</p>
+                    <div class="entry-links">
+                        <a href="https://github.com/seungmin4987/KAI_control" target="_blank" rel="noopener">GitHub</a>
+                        <button type="button" onclick="openImgs(['images/web/ctl_prj.jpg'])">Details</button>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Experience -->
+        <section id="experience">
+            <h2>Experience</h2>
+            <ul class="rows">
+                <li>
+                    <div class="when">2026 – Present</div>
+                    <div class="what"><b>KAIST AVE Lab</b><span>Integrated M.S.–Ph.D. Student</span></div>
+                </li>
+                <li>
+                    <div class="when">Dec 2025 – 2026</div>
+                    <div class="what"><b>KAIST AVE Lab</b><span>Undergraduate Intern</span></div>
+                </li>
+                <li>
+                    <div class="when">Jul 2025 – Sep 2025</div>
+                    <div class="what"><b>Hanyang University IRCV Lab</b><span>Undergraduate Intern</span></div>
+                </li>
+                <li>
+                    <div class="when">Nov 2024 – Nov 2025</div>
+                    <div class="what"><b>Konkuk University Formula-Style Racing Club (KAI)</b><span>Autonomous Driving Team, Deputy Leader</span></div>
+                </li>
+                <li>
+                    <div class="when">2024</div>
+                    <div class="what"><b>22nd Embedded Software Competition</b><span>WhiteBox Team</span></div>
+                </li>
+                <li>
+                    <div class="when">Nov 2023 – Nov 2024</div>
+                    <div class="what"><b>Konkuk University Formula-Style Racing Club (KAI)</b><span>Autonomous Driving Team, Control Lead</span></div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <h2>Education</h2>
+            <ul class="rows">
+                <li>
+                    <div class="when">2026 – Present</div>
+                    <div class="what">
+                        <b>KAIST</b>
+                        <span>Integrated M.S.–Ph.D. Student, AVE Lab (Advisor: Prof. Seung-Hyun Kong)</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="when">2020 – 2025</div>
+                    <div class="what">
+                        <b>Konkuk University</b>
+                        <span>B.S. in Electrical and Electronics Engineering</span>
+                        <span>GPA 4.15 / 4.5 (Major 4.21)</span>
+                    </div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Awards -->
+        <section id="awards">
+            <h2>Awards</h2>
+            <ul class="rows">
+                <li>
+                    <div class="when">2025</div>
+                    <div class="what"><b>1st Place</b> (out of 21 teams)<span>Student Creative Mobility Competition, Creative Technology Division</span></div>
+                </li>
+                <li>
+                    <div class="when">2025</div>
+                    <div class="what"><b>5th Place</b> (out of 21 teams)<span>Student Creative Mobility Competition, Autonomous Driving Performance Division</span></div>
+                </li>
+                <li>
+                    <div class="when">2025</div>
+                    <div class="what"><b>5th Place</b> (out of 23 teams)<span>International EV Autonomous Driving Challenge</span></div>
+                </li>
+                <li>
+                    <div class="when">2024</div>
+                    <div class="what"><b>2nd Place</b><span>The World Embedded Software Contest</span></div>
+                </li>
+                <li>
+                    <div class="when">2024</div>
+                    <div class="what"><b>2nd Place</b><span>Konkuk University Capstone Design Competition</span></div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skill-group">
+                <h3>Languages &amp; Frameworks</h3>
+                <ul class="chips"><li>Python</li><li>C++</li><li>PyTorch</li><li>OpenCV</li></ul>
             </div>
-        </div>
+            <div class="skill-group">
+                <h3>Robotics</h3>
+                <ul class="chips"><li>ROS1 / ROS2</li><li>Planning &amp; Control</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Vision</h3>
+                <ul class="chips"><li>3D Reconstruction</li><li>Depth Estimation</li></ul>
+            </div>
+            <div class="skill-group">
+                <h3>Tools</h3>
+                <ul class="chips"><li>Docker</li><li>Linux</li><li>Git</li></ul>
+            </div>
+        </section>
 
-    </section>
-
-    <!-- Awards -->
-    <section id="awards">
-        <h2>🏆 Awards</h2>
-        <ul>
-            <li>2nd Place – Konkuk University Capstone Design Competition (2024)</li>
-
-            <li>2nd Place – The World Embedded Software Contest (2024)</li>
-
-            <li>1st Place (out of 21 teams) – Student Creative Mobility Competition, Creative Technology Division (2025)</li>
-
-            <li>5th Place (out of 21 teams) – Student Creative Mobility Competition, Autonomous Driving Performance Division (2025)</li>
-
-            <li>5th Place (out of 23 teams) – International EV Autonomous Driving Challenge (2025)</li>
-        </ul>
-    </section>
-
-    <!-- Contact -->
-    <section id="contact">
-        <h2>📩 Contact</h2>
-        <p>Email: seungmin4987@naver.com</p>
-        <p>GitHub:
-            <a href="https://github.com/seungmin4987" target="_blank">
-                github.com/seungmin4987
-            </a>
-        </p>
-    </section>
+    </main>
 
     <footer>
-        © 2025 seungmin4987. All rights reserved.
+        <div class="wrap">
+            <span>© 2026 Seungmin Han</span>
+            <span><a href="mailto:seungmin.han@kaist.ac.kr">seungmin.han@kaist.ac.kr</a> · <a href="https://github.com/seungmin4987" target="_blank" rel="noopener">github.com/seungmin4987</a></span>
+        </div>
     </footer>
 
-    <!-- Image Modal -->
-    <div id="imgModal">
-        <span class="close-btn" onclick="forceClose()">×</span>
-        <span class="nav-btn left" onclick="prevImg(event)">❮</span>
-        <img id="imgModalContent">
-        <span class="nav-btn right" onclick="nextImg(event)">❯</span>
+    <!-- Image viewer -->
+    <div id="imgModal" role="dialog" aria-modal="true" aria-label="Project details">
+        <button class="close-btn" type="button" aria-label="Close" onclick="closeImgs()">×</button>
+        <button class="nav-btn left" type="button" aria-label="Previous image" onclick="stepImg(-1, event)">❮</button>
+        <img id="imgModalContent" alt="Project detail">
+        <button class="nav-btn right" type="button" aria-label="Next image" onclick="stepImg(1, event)">❯</button>
+        <div id="imgCount"></div>
     </div>
 
     <script>
-        let imgList = [];
-        let currentIndex = 0;
+        // Theme toggle (remembers the choice; follows the system setting by default)
+        (function () {
+            var root = document.documentElement;
+            try {
+                var saved = localStorage.getItem("theme");
+                if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+            } catch (e) {}
+            document.getElementById("themeBtn").addEventListener("click", function () {
+                var current = root.getAttribute("data-theme") ||
+                    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+                var next = current === "dark" ? "light" : "dark";
+                root.setAttribute("data-theme", next);
+                try { localStorage.setItem("theme", next); } catch (e) {}
+            });
+        })();
+
+        // Image viewer
+        var imgList = [];
+        var currentIndex = 0;
+        var modal = document.getElementById("imgModal");
+
+        function showImg() {
+            document.getElementById("imgModalContent").src = imgList[currentIndex];
+            var many = imgList.length > 1;
+            document.getElementById("imgCount").textContent = many ? (currentIndex + 1) + " / " + imgList.length : "";
+            modal.querySelectorAll(".nav-btn").forEach(function (b) { b.style.display = many ? "" : "none"; });
+        }
 
         function openImgs(list) {
             imgList = list;
             currentIndex = 0;
             showImg();
-            document.getElementById("imgModal").style.display = "flex";
+            modal.style.display = "flex";
+            document.body.style.overflow = "hidden";
         }
 
-        function showImg() {
-            document.getElementById("imgModalContent").src = imgList[currentIndex];
-        }
-
-        function nextImg(event) {
-            event.stopPropagation();
-            currentIndex = (currentIndex + 1) % imgList.length;
+        function stepImg(delta, event) {
+            if (event) event.stopPropagation();
+            currentIndex = (currentIndex + delta + imgList.length) % imgList.length;
             showImg();
         }
 
-        function prevImg(event) {
-            event.stopPropagation();
-            currentIndex = (currentIndex - 1 + imgList.length) % imgList.length;
-            showImg();
+        function closeImgs() {
+            modal.style.display = "none";
+            document.body.style.overflow = "";
         }
 
-        function forceClose() {
-            document.getElementById("imgModal").style.display = "none";
-        }
+        modal.addEventListener("click", function (e) {
+            if (e.target === modal) closeImgs();
+        });
 
-        document.addEventListener("keydown", (e) => {
-            if (document.getElementById("imgModal").style.display === "flex") {
-                if (e.key === "ArrowRight") nextImg(e);
-                if (e.key === "ArrowLeft") prevImg(e);
-                if (e.key === "Escape") forceClose();
-            }
+        document.addEventListener("keydown", function (e) {
+            if (modal.style.display !== "flex") return;
+            if (e.key === "ArrowRight") stepImg(1);
+            if (e.key === "ArrowLeft") stepImg(-1);
+            if (e.key === "Escape") closeImgs();
         });
     </script>
 
